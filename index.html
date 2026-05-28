@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day One Access Help | The UCA Bookstore</title>
+<meta name="description" content="Help getting into your Day One Access course materials at UCA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #f8f5fb;
+  --surface: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #5a5a55;
+  --ink-muted: #8a8a82;
+  --border: #e6e0ed;
+  --border-strong: #cfc4dd;
+  --accent: #4a1f6b;
+  --accent-soft: #ebe0f5;
+  --teal: #0f6e56;
+  --teal-soft: #d9ede4;
+  --purple: #5a2d8c;
+  --purple-soft: #ebe0f5;
+  --coral: #993c1d;
+  --coral-soft: #f5dccf;
+  --green: #3b6d11;
+  --green-soft: #ddebc8;
+  --red: #a32d2d;
+  --red-soft: #f5d6d6;
+  --gold: #b8862a;
+  --gold-soft: #f5e8c4;
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.04);
+  --shadow-md: 0 4px 16px rgba(26, 26, 26, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(74, 31, 107, 0.05) 0%, transparent 35%),
+    radial-gradient(circle at 88% 92%, rgba(15, 110, 86, 0.03) 0%, transparent 40%);
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 100px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.tagline {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.progress-rail {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2rem;
+  padding: 0 4px;
+}
+
+.progress-dot {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.3s ease;
+}
+
+.progress-dot.active { background: var(--accent); }
+
+.step {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.step.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-number {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.question {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+}
+
+.hint {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  margin-bottom: 1.75rem;
+  line-height: 1.6;
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+.choice {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.18s ease;
+  font-weight: 500;
+}
+
+.choice:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  transform: translateX(2px);
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choice-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--bg);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.choice-icon svg { width: 18px; height: 18px; stroke: var(--ink-soft); }
+
+.choice:hover .choice-icon { background: var(--accent-soft); }
+.choice:hover .choice-icon svg { stroke: var(--accent); }
+
+.choice-text { flex: 1; }
+.choice-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.choice-arrow {
+  color: var(--ink-muted);
+  font-size: 18px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.choice:hover .choice-arrow { transform: translateX(3px); color: var(--accent); }
+
+.back-link {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.18s ease;
+  font-weight: 500;
+}
+
+.back-link:hover { color: var(--accent); }
+
+.answer {
+  border-radius: 16px;
+  padding: 1.75rem 1.75rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid;
+}
+
+.answer.teal { background: var(--teal-soft); border-left-color: var(--teal); }
+.answer.purple { background: var(--purple-soft); border-left-color: var(--purple); }
+.answer.coral { background: var(--coral-soft); border-left-color: var(--coral); }
+.answer.green { background: var(--green-soft); border-left-color: var(--green); }
+.answer.gold { background: var(--gold-soft); border-left-color: var(--gold); }
+
+.answer-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.answer.teal .answer-eyebrow { color: var(--teal); }
+.answer.purple .answer-eyebrow { color: var(--purple); }
+.answer.coral .answer-eyebrow { color: var(--coral); }
+.answer.green .answer-eyebrow { color: var(--green); }
+.answer.gold .answer-eyebrow { color: var(--gold); }
+
+.answer-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.answer-body {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.answer-body p { margin-bottom: 10px; }
+.answer-body p:last-child { margin-bottom: 0; }
+.answer-body strong { font-weight: 600; }
+.answer-body a { color: var(--accent); font-weight: 500; text-decoration: underline; }
+
+.step-list {
+  list-style: none;
+  counter-reset: step;
+  margin-top: 12px;
+}
+
+.step-list li {
+  counter-increment: step;
+  padding: 8px 0 8px 2.25rem;
+  position: relative;
+  font-size: 14.5px;
+}
+
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 12px;
+  border: 1px solid var(--border-strong);
+}
+
+.screenshot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.screenshot-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.screenshot-link svg { width: 16px; height: 16px; }
+
+.inline-img {
+  display: block;
+  max-width: 100%;
+  margin: 14px 0 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+}
+
+.resolve-prompt {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 1.75rem 0 1rem;
+  line-height: 1.3;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.contact-card .label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.contact-card .email {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.contact-card .email:hover { text-decoration: underline; }
+
+.contact-card .detail {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.restart-btn {
+  margin-top: 1.5rem;
+  padding: 12px 22px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--surface);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+}
+
+.restart-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.restart-btn svg { width: 14px; height: 14px; }
+
+.tip-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+footer p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 2rem 1rem 3rem; }
+  .question-card { padding: 1.75rem 1.25rem; }
+  .question { font-size: 22px; }
+  .answer { padding: 1.5rem 1.25rem; }
+  .answer-title { font-size: 19px; }
+}
+
+/* Staff-flow additions */
+
+.answer.red { background: var(--red-soft); border-left-color: var(--red); }
+
+.answer.red .answer-eyebrow { color: var(--red); }
+
+
+.deadline-table {
+  margin: 12px 0;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+
+
+.deadline-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+
+.deadline-table th {
+  background: var(--bg);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+
+.deadline-table td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+}
+
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  margin: 2px 2px;
+}
+
+
+.contact-pill:hover { background: var(--accent-soft); }
+
+
+.final-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+
+.final-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+
+.final-body {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+
+.email-highlight {
+  display: inline-block;
+  background: var(--surface);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  font-size: 14.5px;
+  margin: 0 2px;
+}
+
+
+/* Unified-mode additions */
+.mode-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  z-index: 10;
+}
+.mode-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.mode-toggle.staff { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+.flow { display: none; }
+.flow.active { display: block; }
+
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.55);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1.5rem;
+}
+.pin-overlay.active { display: flex; }
+
+.pin-card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 2rem 2.25rem;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(26, 26, 26, 0.18);
+  animation: pinPop 0.25s ease;
+}
+
+@keyframes pinPop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.pin-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.pin-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.pin-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+.pin-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  text-align: center;
+  letter-spacing: 0.4em;
+  color: var(--ink);
+  background: var(--bg);
+  margin-bottom: 12px;
+  outline: none;
+  transition: border-color 0.18s;
+}
+.pin-input:focus { border-color: var(--accent); }
+.pin-input.error { border-color: var(--red); background: var(--red-soft); animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.pin-error-msg {
+  font-size: 13px;
+  color: var(--red);
+  margin-bottom: 12px;
+  min-height: 16px;
+}
+.pin-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.pin-btn {
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  transition: all 0.18s;
+}
+.pin-btn:hover { color: var(--ink); }
+.pin-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.pin-btn.primary:hover { background: var(--ink); border-color: var(--ink); }
+
+header { position: relative; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<button class="mode-toggle" id="mode-toggle" onclick="toggleMode()">Bookstore staff</button>
+
+<header>
+<span class="eyebrow" id="header-eyebrow">The UCA Bookstore</span>
+<h1 id="header-title">Day One Access <em>help</em></h1>
+<p class="tagline" id="header-tagline">Having trouble getting into your course materials? Answer a couple of quick questions and we'll get you sorted.</p>
+</header>
+
+<div class="progress-rail" aria-hidden="true">
+<div class="progress-dot active" id="d1"></div>
+<div class="progress-dot" id="d2"></div>
+<div class="progress-dot" id="d3"></div>
+<div class="progress-dot" id="d4"></div>
+</div>
+
+<div class="flow active" id="flow-student">
+
+<!-- STEP 1: What's going on -->
+<div class="step active" data-step="stu-s-start">
+<div class="question-card">
+<span class="step-number">First question</span>
+<h2 class="question">What's going on?</h2>
+<p class="hint">Pick the option that sounds the most like your situation.</p>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-course', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+<span class="choice-text">I can't find or open my course materials</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-a-uhoh', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+<span class="choice-text">I see "Uh Oh, Your Launch Was Unsuccessful"</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-a-charge', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+<span class="choice-text">I have a question about a charge on my account</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-a-optout', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></span>
+<span class="choice-text">I want to opt out of Day One Access</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- STEP 2: What kind of class -->
+<div class="step" data-step="stu-s-course">
+<button class="back-link" onclick="go('stu-s-start', 1)">&larr; Back</button>
+<div class="question-card">
+<span class="step-number">Next question</span>
+<h2 class="question">What kind of materials does your class use?</h2>
+<p class="hint">Not sure? Pick "I'm not sure" at the bottom and we'll help you figure it out.</p>
+<div class="choices">
+<button class="choice" onclick="go('stu-a-ebook', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+<span class="choice-text">A digital textbook (eBook)
+<span class="choice-sub">Read it online, no homework system</span></span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-a-mylab', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></span>
+<span class="choice-text">A homework system: MyLab or Mastering
+<span class="choice-sub">Common in MATH and some science classes</span></span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-a-otherware', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+<span class="choice-text">A homework system: MindTap, Connect, or other
+<span class="choice-sub">Cengage, McGraw-Hill, Sage, etc.</span></span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-a-print', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<span class="choice-text">A printed book I pick up
+<span class="choice-sub">BIOL 1400, BIOL 1440, or HIST 2301</span></span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-a-notsure', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+<span class="choice-text">I'm not sure</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- eBook -->
+<div class="step" data-step="stu-a-ebook">
+<button class="back-link" onclick="go('stu-s-course', 2)">&larr; Back</button>
+<div class="answer teal">
+<div class="answer-eyebrow">Digital textbook (eBook)</div>
+<h2 class="answer-title">Find the Day One Access link in Brightspace</h2>
+<div class="answer-body">
+<ol class="step-list">
+<li>Log into Brightspace and open your course.</li>
+<li>Go to the <strong>Content</strong> area of the course. The link is NOT on the main menu, you'll find it inside Content, in a tab called <strong>Day One Access</strong>.</li>
+<li>Click <strong>Open Link</strong>, then click <strong>Read Now</strong> to open your eBook.</li>
+</ol>
+<img src="https://mcusercontent.com/89cba47bf1f3fc73abd6eab13/images/afca249d-ec5a-27ce-5606-407068439a98.png" alt="Where to find the Day One Access link in the Content area of Brightspace" class="inline-img">
+<div class="tip-box">
+<strong>The link won't open, or you see a blank screen or cookie error?</strong><br>
+This is almost always a browser setting. Follow the quick fix here: <a href="https://theucabookstore.com/pages/safari-browser-troubleshooting" target="_blank" rel="noopener">Browser troubleshooting guide</a>. If you're on Safari or your phone, try Chrome on a computer if you can.
+</div>
+</div>
+</div>
+<h3 class="resolve-prompt">Did that get you in?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, I'm in!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- MyLab / Mastering -->
+<div class="step" data-step="stu-a-mylab">
+<button class="back-link" onclick="go('stu-s-course', 2)">&larr; Back</button>
+<div class="answer purple">
+<div class="answer-eyebrow">MyLab or Mastering</div>
+<h2 class="answer-title">Launch it from the Day One Access link</h2>
+<div class="answer-body">
+<ol class="step-list">
+<li>Log into Brightspace and open your course.</li>
+<li>Go to the <strong>Content</strong> area and find the <strong>Day One Access</strong> tab. The link is not on the main menu.</li>
+<li>Click <strong>Open Link</strong>, then click <strong>Launch Courseware</strong>.</li>
+<li>If it's your first time, you'll be asked to create a Pearson account or sign in. If you've used MyLab or Mastering before, use that same login.</li>
+</ol>
+<img src="https://mcusercontent.com/89cba47bf1f3fc73abd6eab13/images/afca249d-ec5a-27ce-5606-407068439a98.png" alt="Where to find the Day One Access link in the Content area of Brightspace" class="inline-img">
+<div class="tip-box">
+<strong>Already paid for this MyLab in a previous semester?</strong><br>
+If you're retaking the class and you still have access from before, you may not need to pay again. Email us at the address on the next screen and we'll help you sort it out before the opt-out deadline.
+</div>
+</div>
+</div>
+<h3 class="resolve-prompt">Did that get you in?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, I'm in!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Other courseware -->
+<div class="step" data-step="stu-a-otherware">
+<button class="back-link" onclick="go('stu-s-course', 2)">&larr; Back</button>
+<div class="answer purple">
+<div class="answer-eyebrow">MindTap, Connect, and other homework systems</div>
+<h2 class="answer-title">Look for your professor's link inside the course</h2>
+<div class="answer-body">
+<p>For MindTap, Connect, Sage, Achieve, and similar systems, your professor places the link directly inside your Brightspace course, usually in a module or weekly folder, not in the Day One Access tab.</p>
+<ol class="step-list">
+<li>Log into Brightspace and open your course.</li>
+<li>Look through the course content and modules for a link with the system's name (MindTap, Connect, etc.) or your textbook's name.</li>
+<li>Click that link. If it's your first time, you'll be asked to create a publisher account or sign in.</li>
+<li>If you can't find a link anywhere in the course, your professor may not have added it yet. Reach out to your professor first.</li>
+</ol>
+<div class="tip-box">
+<strong>Still stuck after checking with your professor?</strong><br>
+Email us using the button on the next screen and we'll help.
+</div>
+</div>
+</div>
+<h3 class="resolve-prompt">Did that get you in?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, I'm in!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Print book -->
+<div class="step" data-step="stu-a-print">
+<button class="back-link" onclick="go('stu-s-course', 2)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">Printed book pickup</div>
+<h2 class="answer-title">Come pick it up at the bookstore</h2>
+<div class="answer-body">
+<p>A few courses (like BIOL 1400, BIOL 1440, and HIST 2301) include a printed book with your Day One Access. You pick it up at The UCA Bookstore.</p>
+<ol class="step-list">
+<li>Bring your student ID to the bookstore counter.</li>
+<li>Let us know which class you're in, and we'll get your book to you.</li>
+<li>If you got an email saying your book is "ready for pickup," even better, just bring that and your ID.</li>
+</ol>
+<div class="tip-box">
+<strong>Not sure if your class includes a printed book?</strong><br>
+Check your "Important Information About Your Course Materials" email, or just stop by and ask. We're happy to check for you.
+</div>
+</div>
+</div>
+<h3 class="resolve-prompt">Does that answer your question?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, thanks!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, I still have a question</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Not sure -->
+<div class="step" data-step="stu-a-notsure">
+<button class="back-link" onclick="go('stu-s-course', 2)">&larr; Back</button>
+<div class="answer teal">
+<div class="answer-eyebrow">Let's start with the basics</div>
+<h2 class="answer-title">Most materials are behind one link</h2>
+<div class="answer-body">
+<p>For most classes, everything starts in the same place. Try this first:</p>
+<ol class="step-list">
+<li>Log into Brightspace and open your course.</li>
+<li>Go to the <strong>Content</strong> area and look for a tab called <strong>Day One Access</strong>. It's not on the main menu, it's inside Content.</li>
+<li>Click <strong>Open Link</strong>. From there you'll either click <strong>Read Now</strong> (for an eBook) or <strong>Launch Courseware</strong> (for a homework system like MyLab).</li>
+</ol>
+<img src="https://mcusercontent.com/89cba47bf1f3fc73abd6eab13/images/afca249d-ec5a-27ce-5606-407068439a98.png" alt="Where to find the Day One Access link in the Content area of Brightspace" class="inline-img">
+<div class="tip-box">
+<strong>Don't see a Day One Access tab at all?</strong><br>
+Some classes (MindTap, Connect) put the link inside a module instead. Look through your course folders for a link with your textbook or homework system's name. If you're charged but can't find anything, email us on the next screen and we'll point you to the right spot.
+</div>
+<p style="margin-top: 12px;">Also check your email for a message titled <strong>"Important Information About Your Course Materials (Day One Access)"</strong>. It has your access details and any codes you might need.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did that get you in?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, I'm in!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- UH OH LAUNCH ERROR -->
+<div class="step" data-step="stu-a-uhoh">
+<button class="back-link" onclick="go('stu-s-start', 1)">&larr; Back</button>
+<div class="answer coral">
+<div class="answer-eyebrow">"Uh Oh, Your Launch Was Unsuccessful"</div>
+<h2 class="answer-title">This one has a known fix</h2>
+<div class="answer-body">
+<p>Good news, this is a common error and there's a quick fix on our website. It's usually a browser or cache issue, not something wrong with your account.</p>
+<ol class="step-list">
+<li>Open the fix page: <a href="https://theucabookstore.com/pages/uh-oh-your-launch-was-unsuccessful-error" target="_blank" rel="noopener">Uh Oh launch error troubleshooting</a></li>
+<li>Follow the steps on that page exactly.</li>
+<li>Go back to Brightspace, open your course, and try the Day One Access link again.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did that get you in?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, I'm in!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- CHARGE QUESTION -->
+<div class="step" data-step="stu-a-charge">
+<button class="back-link" onclick="go('stu-s-start', 1)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">About your charge</div>
+<h2 class="answer-title">How Day One Access billing works</h2>
+<div class="answer-body">
+<p>With Day One Access, the cost of your required digital materials is added to your UCA student account as a course charge. This usually saves you money compared to buying separately, and your materials are ready on the first day of class.</p>
+<p>A few common questions:</p>
+<ol class="step-list">
+<li><strong>Why did this show up after classes started?</strong> If you added the class late, the charge posts when your section is activated, not on the first day of the term.</li>
+<li><strong>I dropped the class.</strong> If you dropped within the refund window, your charge should be refunded. If it hasn't updated after a few days, email us.</li>
+<li><strong>I don't want to be charged.</strong> You can opt out before the deadline. Use the back button and choose "I want to opt out."</li>
+</ol>
+<div class="tip-box">
+<strong>Still have a billing question?</strong><br>
+Email us on the next screen with your name and the class in question, and we'll take a look.
+</div>
+</div>
+</div>
+<h3 class="resolve-prompt">Does that answer your question?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, thanks!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, I still have a question</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- OPT OUT -->
+<div class="step" data-step="stu-a-optout">
+<button class="back-link" onclick="go('stu-s-start', 1)">&larr; Back</button>
+<div class="answer coral">
+<div class="answer-eyebrow">Opting out</div>
+<h2 class="answer-title">You can opt out on our website</h2>
+<div class="answer-body">
+<p>If you'd rather not participate in Day One Access for a class, you can opt out before the deadline. Just keep in mind you'll then be responsible for getting your own materials.</p>
+<ol class="step-list">
+<li>Go to the opt-out page: <a href="https://theucabookstore.com/pages/day-one-access-opt-out" target="_blank" rel="noopener">theucabookstore.com/pages/day-one-access-opt-out</a></li>
+<li>Click the opt-out button and fill out the short form.</li>
+<li>The deadline is listed on that page and depends on your term length, so check it before you decide.</li>
+</ol>
+<div class="tip-box">
+<strong>Retaking a class and already own the materials?</strong><br>
+You may be able to opt out and keep using what you already have. Email us on the next screen and we'll help before the deadline.
+</div>
+</div>
+</div>
+<h3 class="resolve-prompt">Does that answer your question?</h3>
+<div class="choices">
+<button class="choice" onclick="go('stu-s-success', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, thanks!</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('stu-s-contact', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, I still have a question</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Success -->
+<div class="step" data-step="stu-s-success">
+<div class="answer green">
+<div class="answer-eyebrow">All set</div>
+<h2 class="answer-title">Awesome, glad you're in!</h2>
+<div class="answer-body">
+<p>If anything else comes up with your course materials, come back anytime or reach out to the bookstore. Have a great semester!</p>
+</div>
+</div>
+<button class="restart-btn" onclick="restart()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+Start over
+</button>
+</div>
+
+<!-- Contact -->
+<div class="step" data-step="stu-s-contact">
+<div class="answer purple">
+<div class="answer-eyebrow">We're here to help</div>
+<h2 class="answer-title">Send us a quick email</h2>
+<div class="answer-body">
+<p>Sorry that didn't do the trick! Email the bookstore and we'll get you taken care of. To help us help you faster, include the details below.</p>
+</div>
+</div>
+<div class="contact-card">
+<div class="label">Email the UCA Bookstore</div>
+<a class="email" href="mailto:tmcdonald@theucabookstore.com?subject=Day%20One%20Access%20Help">tmcdonald@theucabookstore.com</a>
+<div class="detail">Please include your <strong>full name</strong>, <strong>student ID</strong>, the <strong>class</strong> you're having trouble with, and a <strong>screenshot</strong> of what you're seeing (including any error message).</div>
+</div>
+<button class="restart-btn" onclick="restart()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+Start over
+</button>
+</div>
+
+</div>
+
+<div class="flow" id="flow-staff">
+
+<!-- STEP 1: Who is reporting -->
+<div class="step active" data-step="staff-s-who">
+<div class="question-card">
+<span class="step-number">Question one</span>
+<h2 class="question">Who is reporting the issue?</h2>
+<p class="hint">This helps narrow down what kind of problem we are dealing with.</p>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-student-type', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+<span class="choice-text">Student</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-faculty-type', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5M17 21v-4M17 7V3M7 11V3M7 21v-6"/></svg></span>
+<span class="choice-text">Faculty or instructor</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-school-type', 2)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg></span>
+<span class="choice-text">UCA staff (Student Accounts, IT)</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- STEP 2A: Student issue type -->
+<div class="step" data-step="staff-s-student-type">
+<button class="back-link" onclick="go('staff-s-who', 1)">&larr; Back</button>
+<div class="question-card">
+<span class="step-number">Question two</span>
+<h2 class="question">What is the student's problem?</h2>
+<p class="hint">Pick the closest match. We will dig deeper in the next step.</p>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-student-access', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+<span class="choice-text">Cannot access course materials</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-student-optout', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></span>
+<span class="choice-text">Wants to opt out or already opted out</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-student-billing', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+<span class="choice-text">Charge or refund question on student account</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-student-retake', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+<span class="choice-text">Retaking class or has prior access code</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- STEP 2B: Faculty issue type -->
+<div class="step" data-step="staff-s-faculty-type">
+<button class="back-link" onclick="go('staff-s-who', 1)">&larr; Back</button>
+<div class="question-card">
+<span class="step-number">Question two</span>
+<h2 class="question">What is the faculty issue?</h2>
+<p class="hint">Pick the closest match.</p>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-faculty-link', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+<span class="choice-text">Day One Access link missing in Brightspace</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-faculty-courseware', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+<span class="choice-text">Courseware not loading right content</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-faculty-bug', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">eBook content bug (formatting, missing pages)</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-faculty-syllabus', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+<span class="choice-text">Syllabus wording or student email language</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- STEP 2C: School staff issue type -->
+<div class="step" data-step="staff-s-school-type">
+<button class="back-link" onclick="go('staff-s-who', 1)">&larr; Back</button>
+<div class="question-card">
+<span class="step-number">Question two</span>
+<h2 class="question">What is UCA reporting?</h2>
+<p class="hint">Issues from Student Accounts or IT typically fall into these buckets.</p>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-school-individual', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+<span class="choice-text">Individual student charge inquiry forwarded</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-school-lateadd', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+<span class="choice-text">Late-added section needs activation</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-school-it', 3)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></span>
+<span class="choice-text">IT or course file integration issue</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Student: cannot access -->
+<div class="step" data-step="staff-s-student-access">
+<button class="back-link" onclick="go('staff-s-student-type', 2)">&larr; Back</button>
+<div class="question-card">
+<span class="step-number">Question three</span>
+<h2 class="question">What type of material is it?</h2>
+<p class="hint">Check Verba to confirm what is paired with the course.</p>
+<div class="choices">
+<button class="choice" onclick="go('staff-a-ebook', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+<span class="choice-text">Ebook (VitalSource)</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-a-mylabs', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></span>
+<span class="choice-text">Pearson MyLab or Mastering</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-a-courseware', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+<span class="choice-text">Other courseware (Cengage, McGraw, Sage, etc.)</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-a-accesscode', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+<span class="choice-text">Access code or other publisher material</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-a-print', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+<span class="choice-text">Print book (BIOL 1400, BIOL 1440, HIST 2301)</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Student: billing -->
+<div class="step" data-step="staff-s-student-billing">
+<button class="back-link" onclick="go('staff-s-student-type', 2)">&larr; Back</button>
+<div class="question-card">
+<span class="step-number">Question three</span>
+<h2 class="question">What is the billing issue?</h2>
+<p class="hint">Pick the closest match.</p>
+<div class="choices">
+<button class="choice" onclick="go('staff-a-droprefund', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+<span class="choice-text">Dropped class but charge not refunded</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-a-latecharge', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+<span class="choice-text">Charge appeared after the term started</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-a-wrongamount', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+<span class="choice-text">Charge amount looks wrong</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Student: opt-out -->
+<div class="step" data-step="staff-s-student-optout">
+<button class="back-link" onclick="go('staff-s-student-type', 2)">&larr; Back</button>
+<div class="answer coral">
+<div class="answer-eyebrow">Opt-out path</div>
+<h2 class="answer-title">Send them to the opt-out form</h2>
+<div class="answer-body">
+<p>Students opt out themselves through the bookstore website. We do not opt students out by phone or email except in rare cases.</p>
+<ol class="step-list">
+<li>Direct the student to <a href="https://theucabookstore.com/pages/day-one-access-opt-out" target="_blank" rel="noopener">theucabookstore.com/pages/day-one-access-opt-out</a> and tell them to click the red button and fill out the form.</li>
+<li>Confirm they meet the deadline for their term length (see table below). After the deadline they cannot opt out.</li>
+<li>Once submitted, the refund processes on our side automatically and transmits to UCA Student Accounts in the next daily file.</li>
+<li>If the student already submitted but says nothing changed, check POS to confirm the refund posted. If yes, the daily file just has not run yet. If no, escalate to TJ.</li>
+</ol>
+<div class="deadline-table">
+<table>
+<thead>
+<tr><th>Term length</th><th>Opt-out deadline</th></tr>
+</thead>
+<tbody>
+<tr><td>May Intersession</td><td>Within first few days of term</td></tr>
+<tr><td>Summer I (5-week)</td><td>~May 15</td></tr>
+<tr><td>10-week summer</td><td>June 5</td></tr>
+<tr><td>Summer II (5-week)</td><td>Around mid-July</td></tr>
+<tr><td>Fall / Spring (16-week)</td><td>~2 weeks after term start</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top: 12px;"><strong>Edge case:</strong> Senior citizens auditing classes (not paying tuition) can opt out using the same form. They do not get a separate process.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Student: retake -->
+<div class="step" data-step="staff-s-student-retake">
+<button class="back-link" onclick="go('staff-s-student-type', 2)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">Retake or prior access</div>
+<h2 class="answer-title">Opt out, then publisher reissues code</h2>
+<div class="answer-body">
+<p>Students retaking a class who already have a perpetual access code from a previous semester do not need to pay again. The path:</p>
+<ol class="step-list">
+<li>Have the student opt out through the form at <a href="https://theucabookstore.com/pages/day-one-access-opt-out" target="_blank" rel="noopener">theucabookstore.com/pages/day-one-access-opt-out</a>.</li>
+<li>For MyLab classes (most common case at UCA Math), TJ can request the access code from Julie Nikel-Butler at Pearson. The student gets a new code to enter on the relevant screen.</li>
+<li>For McGraw-Hill courseware (Connect), access typically lasts two semesters automatically. If the original purchase was August 2025 or later, they may still have valid access without needing anything new. Have them try the link first.</li>
+<li>For other publishers, escalate to TJ to coordinate with the rep.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Why this matters:</strong> Without opting out, the student gets double-charged for materials they already own.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: ebook -->
+<div class="step" data-step="staff-a-ebook">
+<button class="back-link" onclick="go('staff-s-student-access', 3)">&larr; Back</button>
+<div class="answer teal">
+<div class="answer-eyebrow">Ebook access (Brightspace)</div>
+<h2 class="answer-title">Day One Access link in the Content area</h2>
+<div class="answer-body">
+<p>The link is titled <strong>"Day One Access"</strong> and lives inside the course Content area in Brightspace. It is NOT on the default menu, only inside the Content page of the course itself. From there, students click "Read Now" to open the eBook in VitalSource.</p>
+<ol class="step-list">
+<li>Ask the student for a screenshot of the course content area, plus the course code and section.</li>
+<li>Confirm the course is on our Day One Access list. If not on our list, the student must purchase separately.</li>
+<li>If the link is missing entirely, it likely was not placed yet, or was placed but in the wrong content area, or was deleted. Email TJ with course details so VitalSource can replace it.</li>
+<li>If the link is visible but does not open, this is often a 3rd party cookies issue in the browser. Direct the student to <a href="https://theucabookstore.com/pages/safari-browser-troubleshooting" target="_blank" rel="noopener">theucabookstore.com/pages/safari-browser-troubleshooting</a> for fix instructions.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: non-Pearson courseware -->
+<div class="step" data-step="staff-a-courseware">
+<button class="back-link" onclick="go('staff-s-student-access', 3)">&larr; Back</button>
+<div class="answer purple">
+<div class="answer-eyebrow">Non-Pearson courseware (Cengage, McGraw, Sage, etc.)</div>
+<h2 class="answer-title">Use the professor's link, not Day One Access</h2>
+<div class="answer-body">
+<p>For Cengage MindTap, McGraw-Hill Connect, Sage Vantage, Macmillan Achieve, Norton, Stukent, and other non-Pearson courseware, the professor places the publisher link themselves inside Brightspace. The Day One Access link is NOT the right path for these.</p>
+<ol class="step-list">
+<li>Confirm with the student that they are clicking the professor's courseware link inside the course content, NOT the Day One Access link.</li>
+<li>The professor's link will usually be labeled with the publisher name or the course material (MindTap, Connect, REVEL, Achieve, etc.) and is placed by the professor inside the relevant module or content area.</li>
+<li>First-time users will be prompted to create or sign in with a publisher account. Returning users sign in with the same credentials.</li>
+<li>If the link works but the content is wrong (wrong textbook, wrong edition, missing assignments), this is a publisher courseware issue. Collect course details and screenshot, then escalate to TJ.</li>
+<li>If the professor has not placed a link at all, the student should contact the professor directly. The bookstore cannot place these links.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Key distinction:</strong> "Link does not work" or "won't load" is usually the publisher platform. "I can't find a link" means the professor has not placed it yet.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: Pearson MyLabs -->
+<div class="step" data-step="staff-a-mylabs">
+<button class="back-link" onclick="go('staff-s-student-access', 3)">&larr; Back</button>
+<div class="answer purple">
+<div class="answer-eyebrow">Pearson MyLab or Mastering</div>
+<h2 class="answer-title">Day One Access link, then Launch Courseware</h2>
+<div class="answer-body">
+<p>Pearson is the exception to the publisher-places-the-link rule. MyLab and Mastering access at UCA flows through our Day One Access link.</p>
+<ol class="step-list">
+<li>Student clicks the Day One Access link in the Content area of Brightspace.</li>
+<li>This takes them to VitalSource. From there, instead of "Read Now," they click <strong>"Launch Courseware"</strong>.</li>
+<li>First-time users will be prompted to create or sign in with a Pearson account. Returning users sign in with the same credentials they used in past courses.</li>
+<li>If the link works but the content is wrong (wrong textbook, wrong assignments, MyLab not loading the course shell), this is a Pearson platform issue. Collect course details and screenshot, then escalate to TJ to coordinate with Julie Nikel-Butler.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: access code -->
+<div class="step" data-step="staff-a-accesscode">
+<button class="back-link" onclick="go('staff-s-student-access', 3)">&larr; Back</button>
+<div class="answer coral">
+<div class="answer-eyebrow">Access code</div>
+<h2 class="answer-title">Two delivery paths depending on publisher</h2>
+<div class="answer-body">
+<p>Access codes come through one of two paths at UCA. Identify which publisher first to know where to look.</p>
+<p style="margin-top: 14px;"><strong>Path 1: Codes delivered through Day One Access</strong></p>
+<p style="font-size: 14px; margin-top: 4px;">For Stukent, Packback, Elsevier, LinguaMeeting, Soomo, Skyepack, and Stock-Trak, the code is accessible inside the Day One Access link in Brightspace AND in the student's "Important Information About Your Course Materials (Day One Access)" email, typically sent May 1st.</p>
+<ol class="step-list">
+<li>Have the student click the Day One Access link in the Content area of Brightspace. The code should be visible there.</li>
+<li>If they cannot see the link or the code, have them search their email inbox and spam folder for "Important Information About Your Course Materials" sent on May 1st.</li>
+</ol>
+<p style="margin-top: 14px;"><strong>Path 2: Codes sent separately by email</strong></p>
+<p style="font-size: 14px; margin-top: 4px;">For ToucanEd codes and SOC 1300 (Sociology) access codes, the codes are sent separately, NOT through VitalSource. The bookstore sends these directly, typically the week before classes start.</p>
+<ol class="step-list">
+<li>Have the student check their email inbox and spam folder for an email from <strong>The UCA Bookstore</strong>. These do not come from VitalSource.</li>
+<li>If they cannot find the email, confirm in Verba that they were charged for the course (and therefore should have been sent a code).</li>
+<li>If they were charged but did not receive a code, escalate to TJ to resend.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Note:</strong> If the student dropped the class and was refunded, their code access is revoked. If they want access back, they must repurchase.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: print book -->
+<div class="step" data-step="staff-a-print">
+<button class="back-link" onclick="go('staff-s-student-access', 3)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">Print book pickup</div>
+<h2 class="answer-title">Check Web Order status, then hand over the book</h2>
+<div class="answer-body">
+<p>A small number of UCA courses use print books through Day One Access: <strong>BIOL 1400, BIOL 1440, and HIST 2301</strong>. Students pick these up at the bookstore counter.</p>
+<ol class="step-list">
+<li>Look up the student in our Web Order platform to find their order.</li>
+<li>Check whether the item is marked <strong>"Ready for Pick Up."</strong></li>
+<li>If yes, hand the book over and complete the pickup normally.</li>
+<li>If no (or the order is not showing the right status), give the student the book anyway. Then email TJ with the student's full name, email address, and student ID so he can make sure the order is processed correctly on the back end.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Don't make the student wait:</strong> If they're enrolled in one of these courses and they're at the counter, they get their book. The status fix happens after the fact.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: drop refund -->
+<div class="step" data-step="staff-a-droprefund">
+<button class="back-link" onclick="go('staff-s-student-billing', 3)">&larr; Back</button>
+<div class="answer coral">
+<div class="answer-eyebrow">Drop refund</div>
+<h2 class="answer-title">Verify drop date and trace refund</h2>
+<div class="answer-body">
+<ol class="step-list">
+<li>Check the drop date against the term start date. If the student dropped during the refund window, they are entitled to a full refund.</li>
+<li>If the student dropped AFTER the class ended, they are NOT entitled to a refund.</li>
+<li>Check POS to confirm the refund was issued on our side.</li>
+<li>If POS shows the refund but the UCA student account does not, the daily file may not have run yet. Refunds processed on a given day transmit in the next morning's file.</li>
+<li>If more than 48 hours have passed and the refund still has not posted to the UCA account, send the transaction ID and date to Student Accounts (<a href="mailto:studentaccounts@uca.edu">studentaccounts@uca.edu</a>) with TJ on copy.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: late charge -->
+<div class="step" data-step="staff-a-latecharge">
+<button class="back-link" onclick="go('staff-s-student-billing', 3)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">Charge timing</div>
+<h2 class="answer-title">Cross-reference enrollment dates</h2>
+<div class="answer-body">
+<p>UCA Day One Access charges go on student accounts after we transmit the daily file. The first batch usually goes out on or around May 1 for summer terms. Charges date to when the student was enrolled in the Day One section, not when the term started.</p>
+<ol class="step-list">
+<li>Check the student's enrollment date for the affected class. Late-added students get charged when their section was activated, which may be after the term started.</li>
+<li>Confirm in Verba what date the charge was created and which course it is for.</li>
+<li>Explain to the student: the charge timing reflects when their course was activated for Day One Access, not when the term started. This is normal for late-added sections.</li>
+<li>If the student insists the charge appeared without explanation, give them the course code, professor name, and the Day One Access info so they can see why the charge was assessed.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Answer: wrong amount -->
+<div class="step" data-step="staff-a-wrongamount">
+<button class="back-link" onclick="go('staff-s-student-billing', 3)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">Charge amount discrepancy</div>
+<h2 class="answer-title">Compare Verba pricing to UCA account</h2>
+<div class="answer-body">
+<ol class="step-list">
+<li>Pull the student's charges from Verba and compare to what is on their UCA Student Account.</li>
+<li>If Verba and UCA do not match, identify which one is wrong. Verba is our source of truth.</li>
+<li>If the issue is a duplicate charge, check whether there was an opt-out and re-enrollment, or a course swap.</li>
+<li>If the student has multiple Day One Access charges and only one looks wrong, focus on that specific course in Verba and confirm the priced item matches what was adopted.</li>
+<li>For amount discrepancies you cannot resolve, send the Verba transaction details to Student Accounts with TJ on copy.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Faculty: Day One Access link missing -->
+<div class="step" data-step="staff-s-faculty-link">
+<button class="back-link" onclick="go('staff-s-faculty-type', 2)">&larr; Back</button>
+<div class="answer teal">
+<div class="answer-eyebrow">Day One Access link missing</div>
+<h2 class="answer-title">VitalSource places links, escalate to TJ</h2>
+<div class="answer-body">
+<p>Faculty cannot place the Day One Access link themselves at UCA. VitalSource places them in the Content area as part of a scheduled run for each term. The link will be titled <strong>"Day One Access"</strong> inside the course Content area, NOT in the default menu.</p>
+<ol class="step-list">
+<li>Get the course code, section, and CRN. Confirm it is on our Day One Access list for the current term.</li>
+<li>Check whether VitalSource has completed the link placement run for the term. TJ tracks this.</li>
+<li>If the placement has not run yet, tell the professor we are scheduled to place links on a specific date and they will appear automatically.</li>
+<li>If the placement has run but this specific course did not get a link, escalate to TJ with the course details. He will contact Kevin Landolt at VitalSource to investigate.</li>
+<li>If the link was placed and then deleted (rare but happens), TJ can have VitalSource replace it. Expect 24 to 48 hours.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Reminder:</strong> We are still working with UCA IT (Tonya McKinney) to add a single Day One Access link in the main Brightspace menu that shows materials for all classes. That is not fully functional yet.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Faculty: courseware -->
+<div class="step" data-step="staff-s-faculty-courseware">
+<button class="back-link" onclick="go('staff-s-faculty-type', 2)">&larr; Back</button>
+<div class="answer purple">
+<div class="answer-eyebrow">Courseware not loading right content</div>
+<h2 class="answer-title">Publisher fix, route to the rep</h2>
+<div class="answer-body">
+<p>Courseware issues (wrong assignments, wrong textbook in MyLab, content not synced) are NOT bookstore fixes. The publisher rep has to remap the course on their platform side.</p>
+<ol class="step-list">
+<li>Collect course code, section, CRN, professor name, the ISBN or product they expected, and what they are seeing instead. Screenshot is ideal.</li>
+<li>Do not try to fix in Verba. The Verba pairing may be correct while the publisher platform is misconfigured.</li>
+<li>Forward to TJ so he can engage the publisher rep directly.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Publisher reps for UCA:</strong></p>
+<p>
+<a class="contact-pill" href="mailto:julie.nikel-butler@pearson.com">Pearson: Julie Nikel-Butler</a>
+<a class="contact-pill" href="mailto:kyle.wuest@cengage.com">Cengage: Kyle Wuest</a>
+<a class="contact-pill" href="mailto:heather.coyss@mheducation.com">McGraw-Hill: Heather Coyss</a>
+<a class="contact-pill" href="mailto:cartie.pruitt@macmillan.com">Macmillan: Cartie Pruitt</a>
+<a class="contact-pill" href="mailto:dwiningham@wwnorton.com">Norton: D Winingham</a>
+<a class="contact-pill" href="mailto:Kevin.Landolt@vitalsource.com">VitalSource: Kevin Landolt</a>
+</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Faculty: ebook bug -->
+<div class="step" data-step="staff-s-faculty-bug">
+<button class="back-link" onclick="go('staff-s-faculty-type', 2)">&larr; Back</button>
+<div class="answer red">
+<div class="answer-eyebrow">eBook content bug</div>
+<h2 class="answer-title">Escalate to TJ with examples</h2>
+<div class="answer-body">
+<p>Bugs in the eBook itself (formatting errors, missing pages, equation rendering issues) are not VitalSource bugs. They are publisher production issues. VitalSource forwards the report to the publisher for correction.</p>
+<ol class="step-list">
+<li>Get screenshots from the professor showing the bug. The more specific the better: section number, page number, comparison to the print version if possible.</li>
+<li>Get the exact ISBN of the eBook in question.</li>
+<li>Forward to TJ. He will submit the report through the VitalSource Customer Success team (Lorie Long and Kevin Landolt), who route it to the publisher's production team.</li>
+<li>Expect a multi-week timeline for content corrections. Updates publish through VitalSource when the publisher pushes them.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Past example:</strong> Discrete Math 8th edition (ISBN 9780134655093, Pearson) had homework numbering and equation formatting errors that Pearson production fixed after our report.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Faculty: syllabus wording -->
+<div class="step" data-step="staff-s-faculty-syllabus">
+<button class="back-link" onclick="go('staff-s-faculty-type', 2)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">Syllabus or student communication wording</div>
+<h2 class="answer-title">Standard syllabus paragraph</h2>
+<div class="answer-body">
+<p>We recommend faculty include this paragraph in their syllabus. Per a recent student survey, most students read the syllabus but not our emails, so this placement matters.</p>
+<div style="background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 14px 18px; margin: 12px 0; font-size: 14px; line-height: 1.65; font-style: italic;">
+This course participates in the Day One Access program. Your required digital course materials are available on the first day of class. The cost of these materials has been added to your student account as a course charge. This program saves you money on your required materials and ensures you are prepared for class on day one. More information can be found here: <a href="https://theucabookstore.com/pages/day-one-access" target="_blank" rel="noopener">https://theucabookstore.com/pages/day-one-access</a>
+<br><br>
+If you wish to opt-out of the program, you must do so by the deadline listed on the above website. To opt out, visit the webpage and look for the "opt out" link. You can also contact The UCA Bookstore directly at <a href="mailto:tmcdonald@theucabookstore.com">tmcdonald@theucabookstore.com</a>.
+</div>
+<p><strong>For Brightspace references:</strong> Replace any old "Bb" or "Blackboard" wording with "Brightspace." Tell students to look for the <strong>Day One Access link inside the course Content area</strong>.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- School: individual student -->
+<div class="step" data-step="staff-s-school-individual">
+<button class="back-link" onclick="go('staff-s-school-type', 2)">&larr; Back</button>
+<div class="answer teal">
+<div class="answer-eyebrow">Individual student inquiry from UCA</div>
+<h2 class="answer-title">Pull the record and respond directly</h2>
+<div class="answer-body">
+<p>When Student Accounts (Jasmine) forwards a student inquiry to us, the student usually wants to know about a charge, refund, or opt-out option.</p>
+<ol class="step-list">
+<li>Look up the student in Verba. Confirm what we charged or refunded, the date, and the transaction ID.</li>
+<li>Respond directly to the student with the bookstore's perspective, copying studentaccounts@uca.edu and ucabookstore@gmail.com.</li>
+<li>If they are past the opt-out deadline and want to be removed from the program, explain the deadline policy and offer the opt-out form for any classes still within their window.</li>
+<li>For retaking students, route them to the retake guidance (opt out, then publisher reissues code if needed).</li>
+<li>If our record matches their concern and they need a refund, process it through POS. The refund will transmit to UCA in the next daily file.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- School: late-added section -->
+<div class="step" data-step="staff-s-school-lateadd">
+<button class="back-link" onclick="go('staff-s-school-type', 2)">&larr; Back</button>
+<div class="answer gold">
+<div class="answer-eyebrow">Late-added section</div>
+<h2 class="answer-title">Activate in Verba and confirm with Sandra Ott</h2>
+<div class="answer-body">
+<p>When UCA adds a new section to the schedule after our cutoff, the bookstore has to manually activate it for Day One Access if the professor wants it included.</p>
+<ol class="step-list">
+<li>Confirm the section was actually added to the UCA course schedule and we received the updated course file.</li>
+<li>For Summer II additions, Sandra Ott (sott@uca.edu) typically approves the late add. Loop her in if you have not heard.</li>
+<li>Activate the section in Verba and confirm the materials are paired correctly.</li>
+<li>Add the section to the pricing Google sheet so it is tracked.</li>
+<li>Charges will transmit in the next daily file once the section is activated.</li>
+</ol>
+<p style="margin-top: 12px;"><strong>Reminder:</strong> Even after manual activation, VitalSource still needs to place the Brightspace link separately. Escalate to TJ to coordinate the link placement if the term has already started.</p>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- School: IT issue -->
+<div class="step" data-step="staff-s-school-it">
+<button class="back-link" onclick="go('staff-s-school-type', 2)">&larr; Back</button>
+<div class="answer red">
+<div class="answer-eyebrow">IT or integration issue</div>
+<h2 class="answer-title">Escalate, this is above the bookstore</h2>
+<div class="answer-body">
+<p>UCA IT integration issues (course file feeds, Brightspace link placement infrastructure, VitalSource OpenID Connect connection) are handled by TJ with UCA IT directly. The bookstore does not have access to fix these.</p>
+<ol class="step-list">
+<li>Get the specifics: what file or system is having the issue, what error message UCA is seeing, and which contact at UCA reported it.</li>
+<li>Common contacts on UCA's side: Lee Stewart (lees@uca.edu) for course schedule files, Tonya McKinney (tmckinne@uca.edu) for Brightspace integration.</li>
+<li>Forward everything to TJ. He will coordinate with Ed Louton at Textbook Technologies and the relevant UCA IT contact.</li>
+<li>If the issue affects many students or instructors at once (e.g., no links anywhere in Brightspace, course file feed stopped), flag urgency in your escalation note.</li>
+</ol>
+</div>
+</div>
+<h3 class="resolve-prompt">Did this solve the problem?</h3>
+<div class="choices">
+<button class="choice" onclick="go('staff-s-success', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="choice-text">Yes, problem solved</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+<button class="choice" onclick="go('staff-s-escalate', 4)">
+<span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+<span class="choice-text">No, still not working</span>
+<span class="choice-arrow">&rarr;</span>
+</button>
+</div>
+</div>
+
+<!-- Staff Success -->
+<div class="step" data-step="staff-s-success">
+<div class="answer green">
+<div class="answer-eyebrow">Resolved</div>
+<h2 class="answer-title">Great, thanks!</h2>
+<div class="answer-body">
+<p>Glad we got the issue sorted out. Feel free to start a new troubleshoot for the next case.</p>
+</div>
+</div>
+<button class="restart-btn" onclick="restart()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+Start a new troubleshoot
+</button>
+</div>
+
+<!-- Escalate -->
+<div class="step" data-step="staff-s-escalate">
+<div class="answer red">
+<div class="answer-eyebrow">Escalate to TJ</div>
+<h2 class="answer-title">Send the details to TJ</h2>
+<div class="answer-body">
+<p>Email <a href="mailto:tmcdonald@theucabookstore.com" class="email-highlight">tmcdonald@theucabookstore.com</a> with as much context as possible so he can pick up the issue without back-and-forth.</p>
+</div>
+</div>
+<div class="final-card">
+<div class="final-label">Helpful info to include</div>
+<p class="final-body">Student or faculty name, course code, section, and CRN, term, what you have already tried, screenshots of any error messages, and the transaction ID or date if billing-related.</p>
+</div>
+<button class="restart-btn" onclick="restart()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+Start a new troubleshoot
+</button>
+</div>
+
+</div>
+
+<footer>
+<p id="footer-text">The UCA Bookstore &middot; Day One Access</p>
+</footer>
+
+</div>
+
+<div class="pin-overlay" id="pin-overlay">
+<div class="pin-card">
+<div class="pin-eyebrow">Bookstore staff access</div>
+<h3 class="pin-title">Enter PIN</h3>
+<p class="pin-sub">This switches the tool to the staff troubleshooting view.</p>
+<input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" class="pin-input" id="pin-input" autocomplete="off" placeholder="&bull;&bull;&bull;&bull;">
+<div class="pin-error-msg" id="pin-error"></div>
+<div class="pin-actions">
+<button class="pin-btn" onclick="closePin()">Cancel</button>
+<button class="pin-btn primary" onclick="checkPin()">Unlock</button>
+</div>
+</div>
+</div>
+
+<script>
+const PIN = '3414';
+const MODES = {
+  student: {
+    title: 'Day One Access <em>help</em>',
+    eyebrow: 'The UCA Bookstore',
+    tagline: "Having trouble getting into your course materials? Answer a couple of quick questions and we'll get you sorted.",
+    toggleLabel: 'Bookstore staff',
+    toggleClass: '',
+    startStep: 'stu-s-start',
+    footer: 'The UCA Bookstore &middot; Day One Access'
+  },
+  staff: {
+    title: 'Troubleshooting <em>wizard</em>',
+    eyebrow: 'The UCA Bookstore &middot; Staff',
+    tagline: 'A bookstore-facing tool for diagnosing UCA issues. Answer one question at a time.',
+    toggleLabel: 'Student view',
+    toggleClass: 'staff',
+    startStep: 'staff-s-who',
+    footer: 'The UCA Bookstore &middot; bookstore reference'
+  }
+};
+
+let currentMode = sessionStorage.getItem('uca-mode') === 'staff' ? 'staff' : 'student';
+
+function applyMode() {
+  const cfg = MODES[currentMode];
+  document.getElementById('header-title').innerHTML = cfg.title;
+  document.getElementById('header-eyebrow').innerHTML = cfg.eyebrow;
+  document.getElementById('header-tagline').textContent = cfg.tagline;
+  document.getElementById('mode-toggle').textContent = cfg.toggleLabel;
+  document.getElementById('mode-toggle').className = 'mode-toggle ' + cfg.toggleClass;
+  document.getElementById('footer-text').innerHTML = cfg.footer;
+  document.querySelectorAll('.flow').forEach(f => f.classList.remove('active'));
+  document.getElementById('flow-' + currentMode).classList.add('active');
+  // Reset to start of current mode
+  go(cfg.startStep, 1);
+}
+
+function toggleMode() {
+  if (currentMode === 'student') {
+    openPin();
+  } else {
+    currentMode = 'student';
+    sessionStorage.removeItem('uca-mode');
+    applyMode();
+  }
+}
+
+function openPin() {
+  document.getElementById('pin-overlay').classList.add('active');
+  document.getElementById('pin-input').value = '';
+  document.getElementById('pin-error').textContent = '';
+  setTimeout(() => document.getElementById('pin-input').focus(), 50);
+}
+function closePin() {
+  document.getElementById('pin-overlay').classList.remove('active');
+}
+function checkPin() {
+  const val = document.getElementById('pin-input').value.trim();
+  if (val === PIN) {
+    currentMode = 'staff';
+    sessionStorage.setItem('uca-mode', 'staff');
+    closePin();
+    applyMode();
+  } else {
+    const input = document.getElementById('pin-input');
+    input.classList.add('error');
+    document.getElementById('pin-error').textContent = 'Incorrect PIN. Try again.';
+    setTimeout(() => input.classList.remove('error'), 500);
+    input.select();
+  }
+}
+document.addEventListener('keydown', e => {
+  const overlay = document.getElementById('pin-overlay');
+  if (!overlay.classList.contains('active')) return;
+  if (e.key === 'Enter') checkPin();
+  if (e.key === 'Escape') closePin();
+});
+
+function go(stepId, progressLevel) {
+  const flow = document.querySelector('.flow.active');
+  if (!flow) return;
+  flow.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const target = flow.querySelector('[data-step="' + stepId + '"]');
+  if (target) target.classList.add('active');
+  const dots = [
+    document.getElementById('d1'),
+    document.getElementById('d2'),
+    document.getElementById('d3'),
+    document.getElementById('d4')
+  ];
+  dots.forEach((dot, i) => {
+    if (dot) dot.classList.toggle('active', i < progressLevel);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  go(MODES[currentMode].startStep, 1);
+}
+
+// Init
+applyMode();
+</script>
+
+</body>
+</html>
